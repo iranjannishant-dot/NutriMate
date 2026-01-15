@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile | NutriMate</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="brand-header">
+  <div class="brand">🥗 NutriMate</div>
+</header>
+
+<div class="side-nav">
+  <a href="index.html" data-text="Home"><i class="fas fa-house"></i></a>
+  <a href="profile.html" class="active" data-text="Profile"><i class="fas fa-user"></i></a>
+  <a href="diet.html" data-text="Diet"><i class="fas fa-utensils"></i></a>
+  <a href="progress.html" data-text="Progress"><i class="fas fa-chart-line"></i></a>
+</div>
+
+<section class="page reveal profile-page">
+
+  <!-- HEADER -->
+  <div class="profile-header">
+    <div class="profile-avatar">
+      <span id="avatarText">U</span>
+    </div>
+
+    <div class="profile-info">
+      <h2 id="profileName">Your Profile</h2>
+      <p class="profile-sub">Personalize your NutriMate journey</p>
+    </div>
+  </div>
+<!-- SMART TIP -->
+<div class="smart-tip" id="smartTip">
+  Select a goal to receive smart tips 💡
+</div>
+
+  <!-- COMPLETION BAR -->
+  <div class="profile-progress">
+    <div class="progress-label">Profile Completion</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="profileProgress"></div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="profile-status" id="profileStatus">
+    Complete your profile to unlock plans 🚀
+  </div>
+
+  <!-- FORM -->
+  <div class="profile-form">
+
+    <div class="input-group">
+      <label>Name</label>
+      <input id="name" placeholder="Your name" />
+    </div>
+
+    <div class="input-group">
+      <label>Age</label>
+      <input id="age" type="number" placeholder="Your age" />
+    </div>
+
+    <!-- GOAL CARDS -->
+    <div class="goal-section">
+      <p class="goal-title">Choose your goal</p>
+
+      <div class="goal-cards">
+        <div class="goal-card" data-goal="Weight Loss">
+          🔥 <span>Weight Loss</span>
+        </div>
+
+        <div class="goal-card" data-goal="Muscle Gain">
+          💪 <span>Muscle Gain</span>
+        </div>
+
+        <div class="goal-card" data-goal="Healthy Lifestyle">
+          🌱 <span>Healthy Lifestyle</span>
+        </div>
+      </div>
+
+      <!-- Hidden select for JS compatibility -->
+      <select id="goal" hidden>
+        <option value="">Select goal</option>
+        <option>Weight Loss</option>
+        <option>Muscle Gain</option>
+        <option>Healthy Lifestyle</option>
+      </select>
+    </div>
+
+    <button class="save" onclick="saveProfile()">Save Profile</button>
+  </div>
+
+  <!-- CTA -->
+  <div class="profile-cta">
+    <p>Once saved, head to progress to track daily wins 💪</p>
+    <a href="progress.html">View Progress →</a>
+  </div>
+
+</section>
+
+
+<script src="js/app.js"></script>
+</body>
+</html>

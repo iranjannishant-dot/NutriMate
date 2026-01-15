@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diet Plan | NutriMate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="brand-header">
+  <div class="brand">🥗 NutriMate</div>
+</header>
+
+<div class="side-nav">
+  <a href="index.html" data-text="Home"><i class="fas fa-house"></i></a>
+  <a href="profile.html" data-text="Profile"><i class="fas fa-user"></i></a>
+  <a href="diet.html" class="active" data-text="Diet"><i class="fas fa-utensils"></i></a>
+  <a href="facts.html" data-text="Facts"><i class="fas fa-circle-info"></i></a>
+  <a href="about.html" data-text="About"><i class="fas fa-address-card"></i></a>
+</div>
+
+<section class="diet-page reveal">
+  <h1>Your Personalized Diet Plan</h1>
+  <p class="diet-subtitle">
+    Nutrition designed around your health goal
+  </p>
+
+  <!-- GOAL BADGE -->
+  <div class="goal-badge" id="goalBadge">Loading goal...</div>
+<!-- MOTIVATION -->
+<div class="motivation-box reveal" id="motivationBox">
+  <i class="fas fa-fire"></i>
+  <p id="motivationText">Stay consistent. Results will follow.</p>
+</div>
+
+  <!-- MEAL PLAN -->
+  <h2 class="section-title">Daily Meal Plan</h2>
+  <div class="diet-grid" id="dietGrid"></div>
+
+  <!-- NUTRITION TIPS -->
+  <h2 class="section-title">Nutrition Guidelines</h2>
+  <div class="info-grid">
+    <div class="info-card reveal">
+      <i class="fas fa-droplet"></i>
+      <h3>Hydration</h3>
+      <p>Drink 2.5–3L water daily. Add electrolytes if active.</p>
+    </div>
+
+    <div class="info-card reveal">
+      <i class="fas fa-bolt"></i>
+      <h3>Energy Balance</h3>
+      <p>Eat every 3–4 hours to maintain metabolism.</p>
+    </div>
+
+    <div class="info-card reveal">
+      <i class="fas fa-heart-pulse"></i>
+      <h3>Heart Health</h3>
+      <p>Limit sugar & saturated fat. Prefer whole foods.</p>
+    </div>
+  </div>
+
+  <!-- AVOID LIST -->
+  <h2 class="section-title">Foods to Avoid</h2>
+  <ul class="avoid-list reveal">
+    <li>🚫 Sugary drinks & sodas</li>
+    <li>🚫 Deep fried foods</li>
+    <li>🚫 Processed snacks</li>
+    <li>🚫 Excess salt</li>
+  </ul>
+</section>
+
+<script src="js/app.js"></script>
+</body>
+</html>

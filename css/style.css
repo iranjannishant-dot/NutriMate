@@ -1,0 +1,1717 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* ===== VARIABLES ===== */
+:root {
+  --primary: #2ecc71;
+  --primary-dark: #27ae60;
+  --accent: #3498db;
+  --bg: #f8f9fa;
+  --text-dark: #2c3e50;
+  --text-light: #555;
+  --white: #ffffff;
+}
+
+/* ===== BODY ===== */
+body {
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ===== BRAND HEADER ===== */
+.brand-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--primary);
+  padding: 16px 40px;
+}
+
+.brand {
+  color: var(--white);
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== SIDE NAV ===== */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 999;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 14px 10px;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ✅ SIDE LOGO FIX */
+.side-logo {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.side-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* NAV ITEMS */
+.side-nav a {
+  width: 50px;
+  height: 50px;
+  background: rgba(18, 24, 38, 0.75);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+  position: relative;
+  overflow: hidden;
+
+  transition: all 0.35s ease;
+}
+
+/* ICON FIX */
+.side-nav a i {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.side-nav a:hover {
+  width: 160px;
+  justify-content: flex-start;
+  padding-left: 16px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(46, 204, 113, 0.9),
+    rgba(39, 174, 96, 0.9)
+  );
+  box-shadow: 0 0 25px rgba(46, 204, 113, 0.6);
+}
+
+.side-nav a:hover i {
+  transform: scale(1.2);
+}
+
+/* TEXT LABEL */
+.side-nav a::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 60px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.side-nav a:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ACTIVE */
+.side-nav a.active {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 152, 219, 0.95),
+    rgba(41, 128, 185, 0.95)
+  );
+  box-shadow: 0 0 30px rgba(52, 152, 219, 0.7);
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px;
+
+  background-image: url("../assets/hero-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.hero h1,
+.hero p,
+.hero button {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== FEATURES ===== */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 60px 40px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--white);
+  width: 280px;
+  padding: 32px 26px;
+  text-align: center;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 15px;
+  margin-top: 60px;
+}
+/* ===== FORCE RESTORE HERO BUTTON (NO DESIGN CHANGE) ===== */
+.hero button {
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  border: none;
+
+  padding: 14px 36px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: var(--white);
+
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.hero button:hover {
+  background: #2e86c1;
+  transform: scale(1.05);
+}
+/* ===============================
+   TRANSPARENT TOP TITLE BAR
+   =============================== */
+.brand-header {
+  background: none !important;      /* no color at all */
+  backdrop-filter: none !important; /* no glass */
+  box-shadow: none !important;
+
+  position: absolute;               /* floats over hero */
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+/* keep text readable */
+.brand {
+  color: var(--text-dark);
+}
+/* ===============================
+   PROFILE PAGE ENHANCEMENT
+   =============================== */
+
+/* page wrapper */
+.page {
+  max-width: 420px;
+  margin: 120px auto;
+  padding: 36px 32px;
+
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+/* title */
+.page h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 26px;
+  color: var(--text-dark);
+}
+
+/* inputs & select */
+.page input,
+.page select {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+
+  font-size: 15px;
+  background: #fdfdfd;
+  color: var(--text-dark);
+
+  transition: all 0.25s ease;
+}
+
+/* focus effect */
+.page input:focus,
+.page select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.25);
+}
+
+/* save button */
+.page .save {
+  width: 100%;
+  margin-top: 10px;
+
+  padding: 14px 0;
+  border-radius: 30px;
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-dark)
+  );
+
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* button hover */
+.page .save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(46, 204, 113, 0.45);
+}
+
+/* subtle entrance animation */
+.page {
+  animation: profileFade 0.6s ease both;
+}
+
+@keyframes profileFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===============================
+   PROFILE ADVANCED ENHANCEMENTS
+   =============================== */
+
+
+
+/* bmi card */
+.bmi-box {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #2c3e50;
+  background: rgba(46, 204, 113, 0.15);
+}
+
+/* saved state */
+.page.saved {
+  box-shadow: 0 30px 70px rgba(46, 204, 113, 0.35);
+}
+
+.page.saved .save {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+/* subtle pulse on save */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.page.saved {
+  animation: pulse 0.4s ease;
+}
+/* ===============================
+   DIET PAGE
+   =============================== */
+
+.diet-page {
+  padding: 120px 40px 60px;
+  text-align: center;
+}
+
+.diet-page h1 {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.diet-subtitle {
+  color: var(--text-light);
+  margin-bottom: 40px;
+}
+
+.diet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.diet-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 30px 24px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.diet-card:hover {
+  transform: translateY(-10px);
+}
+
+.diet-card i {
+  font-size: 32px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.diet-card h3 {
+  margin-bottom: 12px;
+}
+
+.diet-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.diet-card li {
+  padding: 6px 0;
+  color: var(--text-light);
+}
+/* ===============================
+   EXTENDED DIET STYLES
+   =============================== */
+
+.goal-badge {
+  display: inline-block;
+  margin: 20px auto 40px;
+  padding: 10px 26px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-weight: 600;
+}
+
+.section-title {
+  margin: 60px 0 30px;
+  font-size: 28px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.info-card {
+  background: var(--white);
+  padding: 26px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+}
+
+.info-card i {
+  font-size: 28px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.avoid-list {
+  max-width: 500px;
+  margin: auto;
+  list-style: none;
+  padding: 0;
+}
+
+.avoid-list li {
+  background: #fff;
+  margin: 10px 0;
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+/* ===============================
+   MOTIVATION BOX
+   =============================== */
+
+.motivation-box {
+  max-width: 700px;
+  margin: 30px auto 50px;
+  padding: 22px 26px;
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(46, 204, 113, 0.15),
+    rgba(52, 152, 219, 0.15)
+  );
+
+  backdrop-filter: blur(6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+
+.motivation-box i {
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.motivation-box p {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+/* ===============================
+   PROGRESS PAGE
+   =============================== */
+
+.progress-page {
+  padding: 120px 40px 60px;
+  text-align: center;
+}
+
+.progress-subtitle {
+  color: var(--text-light);
+  margin-bottom: 40px;
+}
+
+.progress-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.progress-card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.08);
+}
+
+.progress-card span {
+  font-size: 28px;
+  font-weight: 700;
+  display: block;
+  margin-top: 10px;
+}
+
+.log-box {
+  max-width: 500px;
+  margin: 60px auto;
+  background: var(--white);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.1);
+}
+
+.log-box input {
+  margin-bottom: 12px;
+}
+
+.log-box button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.insight-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 26px;
+  background: linear-gradient(
+    135deg,
+    rgba(52,152,219,0.15),
+    rgba(46,204,113,0.15)
+  );
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+/* ===============================
+   ENHANCED LOG UI
+   =============================== */
+
+.log-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.log-row i {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.log-row input {
+  flex: 1;
+}
+
+/* ===============================
+   GRAPH SECTION
+   =============================== */
+
+.graph-box {
+  max-width: 800px;
+  margin: 60px auto;
+  background: var(--white);
+  padding: 30px;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.1);
+}
+
+.graph-box h2 {
+  margin-bottom: 20px;
+}
+.log-card {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 30px;
+  max-width: 520px;
+  margin: 40px auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.log-card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+
+.log-item {
+  margin-bottom: 22px;
+}
+
+.log-item label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.log-item span {
+  color: #3498db;
+}
+
+.log-item input[type="range"] {
+  width: 100%;
+  accent-color: #3498db;
+  cursor: pointer;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #2ecc71, #3498db);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.log-status {
+  text-align: center;
+  margin-top: 12px;
+  color: #27ae60;
+  font-weight: 600;
+}
+/* ===== LOG TODAY ENHANCED UI ===== */
+.log-box {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 22px;
+  max-width: 600px;
+  margin: 60px auto;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+}
+
+.log-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.log-field {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f4f7fb;
+  transition: all 0.3s ease;
+}
+
+.log-field:hover {
+  background: #eef3ff;
+}
+
+.log-field i {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.log-field label {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.log-field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  padding-top: 4px;
+}
+
+.log-field:focus-within {
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.25);
+}
+
+.log-box button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.log-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+}
+
+#logStatus {
+  text-align: center;
+  margin-top: 14px;
+  font-weight: 600;
+}
+/* ===== CIRCULAR PROGRESS ===== */
+.circle-progress {
+  margin: 80px auto;
+  text-align: center;
+}
+
+.progress-ring {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 30px auto;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+}
+
+.progress-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.progress-center span {
+  font-size: 32px;
+  color: var(--text-dark);
+}
+
+.progress-center small {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.circle-text {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+/* ===== PROFILE PAGE ===== */
+.profile-page {
+  max-width: 480px;
+  margin: auto;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  margin: auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.profile-status {
+  margin: 16px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: rgba(52, 152, 219, 0.15);
+}
+
+.profile-form {
+  margin-top: 20px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.profile-cta {
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.profile-cta a {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+/* REMOVE floating/top user badge above profile page */
+.brand-header::after,
+.brand-header .user-avatar,
+.brand-header .profile-badge,
+.brand-header .top-avatar {
+  display: none !important;
+  content: none !important;
+}
+/* ================================
+   FORCE REMOVE TOP FLOATING AVATAR
+   ================================ */
+
+/* Any floating circle avatar near top center */
+body > div:not(.side-nav):not(.profile-avatar),
+body > header::before,
+body > header::after,
+.brand-header::before,
+.brand-header::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Kill any absolute/fixed circular badge */
+div[style*="border-radius: 50%"] {
+  display: none !important;
+}
+
+/* Ensure profile avatar remains visible */
+.profile-avatar {
+  display: flex !important;
+  position: relative !important;
+  z-index: 5;
+}
+/* =========================================
+   REMOVE GLOBAL HEADER AVATAR (FINAL FIX)
+   ========================================= */
+
+/* Kill floating avatar above page */
+.brand-header img,
+.brand-header .avatar,
+.brand-header .user-avatar,
+.brand-header .profile-avatar,
+.brand-header div[style*="border-radius"] {
+  display: none !important;
+}
+
+/* Kill any absolute/fixed circle at top center */
+body > div {
+  &:not(.side-nav):not(.profile-avatar):not(.progress-page):not(.page) {
+    position: static !important;
+  }
+}
+
+/* Extra safety: remove pseudo avatars */
+.brand-header::before,
+.brand-header::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Keep real profile avatar */
+.profile-avatar {
+  display: flex !important;
+  z-index: 10;
+}
+/* ===============================
+   BMI CALCULATOR
+   =============================== */
+
+.bmi-box {
+  margin-top: 40px;
+  padding: 25px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.bmi-box h2 {
+  margin-bottom: 6px;
+}
+
+.bmi-sub {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 18px;
+}
+
+.bmi-inputs {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bmi-btn {
+  margin-top: 18px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bmi-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(34,197,94,0.4);
+}
+
+.bmi-result {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+/* PROFILE LAYOUT */
+.profile-layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* LEFT */
+.profile-left {
+  flex: 2;
+}
+
+/* RIGHT FLOATING BMI */
+.profile-right {
+  flex: 1;
+  position: sticky;
+  top: 120px;
+}
+
+/* BMI CARD */
+.bmi-box {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* BUTTON */
+.bmi-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* RESULT */
+.bmi-result {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* MOBILE STACK */
+@media (max-width: 900px) {
+  .profile-layout {
+    flex-direction: column;
+  }
+
+  .profile-right {
+    position: static;
+  }
+}
+/* ============================= */
+/* PROFILE LAYOUT FIX */
+/* ============================= */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.profile-left {
+  background: transparent;
+}
+
+.profile-right {
+  position: sticky;
+  top: 100px;
+}
+/* ================= PROFILE ENHANCED UI ================= */
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.profile-info h2 {
+  margin: 0;
+}
+
+.profile-sub {
+  opacity: 0.7;
+  font-size: 14px;
+}
+
+.profile-progress {
+  margin-bottom: 15px;
+}
+
+.progress-label {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+  transition: width 0.5s ease;
+}
+
+/* GOALS */
+.goal-section {
+  margin: 20px 0;
+}
+
+.goal-title {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.goal-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.goal-card {
+  padding: 14px;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(255,255,255,0.06);
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.goal-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.12);
+}
+
+.goal-card.active {
+  background: rgba(46,204,113,0.2);
+  box-shadow: 0 0 0 1px #2ecc71;
+}
+
+/* SAVE BUTTON FEEL */
+.save {
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+/* ================= SMART TIPS ================= */
+
+.smart-tip {
+  margin: 15px 0 20px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(52,152,219,0.15);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===============================
+   FULL PROFILE BACKGROUND WALLPAPER
+   =============================== */
+
+/* Apply background to full page */
+body:has(.profile-page) {
+  background: url("../assets/profile-bg.jpg") center / cover no-repeat fixed;
+}
+
+/* Dark overlay for readability */
+body:has(.profile-page)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: -1;
+}
+
+/* Floating glass profile card */
+.profile-page {
+  background: transparent !important;
+}
+
+/* Profile content card */
+.profile-layout {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+}
+/* Improve text contrast */
+.profile-page h2,
+.profile-page label,
+.profile-page p {
+  color: #1f2937;
+}
+
+.profile-status {
+  font-weight: 600;
+}
+/* =====================================================
+   FINAL PROFILE BACKGROUND + TEXT VISIBILITY FIX
+   (NO LAYOUT CHANGES)
+   ===================================================== */
+
+/* FULL PAGE WALLPAPER */
+body:has(.profile-page) {
+  background: url("../assets/profile-bg.jpg") center / cover no-repeat fixed !important;
+}
+
+/* DARK OVERLAY FOR READABILITY */
+body:has(.profile-page)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: -1;
+}
+
+/* KEEP PROFILE CARD FLOATING & GLASSY */
+.profile-page {
+  background: transparent !important;
+}
+
+/* MAIN PROFILE CONTAINER */
+.profile-layout {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+}
+
+/* FORCE TEXT VISIBILITY */
+.profile-page h1,
+.profile-page h2,
+.profile-page h3,
+.profile-page p,
+.profile-page span,
+.profile-page label,
+.profile-page small {
+  color: #111827 !important;
+  font-weight: 600;
+}
+
+/* INPUTS ALWAYS READABLE */
+.profile-page input,
+.profile-page select {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+/* STATUS & INFO BOXES */
+.profile-status,
+.smart-tip {
+  background: rgba(52, 152, 219, 0.18) !important;
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+/* GOAL CARDS VISIBILITY */
+.goal-card {
+  color: #0f172a !important;
+}
+
+.goal-card.active {
+  background: rgba(46, 204, 113, 0.25) !important;
+  color: #064e3b !important;
+}
+
+/* PROGRESS BAR CONTRAST */
+.progress-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+/* ===============================
+   FORCE PURE WHITE PROFILE CARD
+   =============================== */
+
+.profile-layout {
+  background: #ffffff !important;   /* solid white */
+  backdrop-filter: none !important; /* remove glass blur */
+  box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+}
+
+/* Ensure text stays dark and readable */
+.profile-page h1,
+.profile-page h2,
+.profile-page h3,
+.profile-page p,
+.profile-page span,
+.profile-page label {
+  color: #1f2937 !important;
+}
+/* =========================================
+   REMOVE PROFILE WALLPAPER & FORCE WHITE CARD
+   ========================================= */
+
+/* Remove any global wallpaper */
+body {
+  background: #f8f9fa !important;
+}
+
+/* Remove dark overlay if applied earlier */
+body::before {
+  display: none !important;
+}
+
+/* Force profile section to solid white */
+.page.profile-page {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* Ensure text visibility */
+.page.profile-page h2,
+.page.profile-page p,
+.page.profile-page label,
+.page.profile-page span {
+  color: #1f2937 !important;
+}
+
+/* Inputs stay white */
+.page.profile-page input,
+.page.profile-page select {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+/* ===============================
+   FACTS PAGE
+   =============================== */
+
+.facts-page {
+  padding: 120px 40px 80px;
+  text-align: center;
+}
+
+.facts-page h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.facts-subtitle {
+  color: var(--text-light);
+  margin-bottom: 35px;
+}
+
+/* Highlight fact */
+.fact-highlight {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  padding: 22px 26px;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 600;
+
+  background: linear-gradient(
+    135deg,
+    rgba(46, 204, 113, 0.15),
+    rgba(52, 152, 219, 0.15)
+  );
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+
+/* Filters */
+.fact-filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.fact-filters button {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: none;
+  background: #eef2f7;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.fact-filters button.active,
+.fact-filters button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Grid */
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Card */
+.fact-card {
+  background: white;
+  padding: 28px 24px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fact-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+}
+
+.fact-card i {
+  font-size: 34px;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+.fact-card h3 {
+  margin-bottom: 10px;
+}
+/* ===============================
+   FACT QUIZ INTEGRATION
+   =============================== */
+
+.fact-quiz-wrapper {
+  margin-top: 80px;
+  text-align: center;
+}
+
+.fact-quiz-subtitle {
+  opacity: 0.7;
+  margin-bottom: 25px;
+}
+
+/* Quiz Card */
+.quiz-card {
+  max-width: 620px;
+  margin: auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+/* Progress */
+.quiz-progress {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.6;
+  margin-bottom: 18px;
+}
+
+/* Options */
+.quiz-options {
+  display: grid;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.quiz-options button {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.quiz-options button:hover {
+  background: #eef2ff;
+}
+
+.quiz-options button.correct {
+  background: rgba(46,204,113,0.25);
+  border-color: #2ecc71;
+}
+
+.quiz-options button.wrong {
+  background: rgba(231,76,60,0.25);
+  border-color: #e74c3c;
+}
+
+/* Feedback */
+.quiz-feedback {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+/* Button */
+.quiz-btn {
+  margin-top: 18px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Result */
+.quiz-result {
+  display: none;
+  margin-top: 30px;
+}
+/* ===============================
+   ABOUT SECTION
+   =============================== */
+
+.about-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-hero h1 {
+  font-size: 36px;
+}
+
+.about-hero p {
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+.about-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.about-feature {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  transition: transform 0.25s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.about-feature:hover {
+  transform: translateY(-8px);
+}
+
+.about-feature i {
+  font-size: 30px;
+  color: #2ecc71;
+  margin-bottom: 15px;
+}
+
+/* TIMELINE */
+
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.timeline-step {
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: #f3f4f6;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.timeline-step.active {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+}
+
+/* MOTIVATION */
+
+.about-motivation {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  border-radius: 24px;
+}
+/* ===============================
+   TEAM SECTION
+   =============================== */
+
+.team-card {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.team-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  font-size: 36px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-role {
+  color: #6b7280;
+  font-weight: 600;
+  margin: 4px 0 10px;
+}
+
+.team-desc {
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.team-links a {
+  margin-right: 12px;
+  font-size: 20px;
+  color: #2ecc71;
+  transition: 0.3s;
+}
+
+.team-links a:hover {
+  color: #27ae60;
+}
+
+/* ===============================
+   ROADMAP
+   =============================== */
+
+.roadmap {
+  margin-top: 25px;
+}
+
+.roadmap-sub {
+  color: #6b7280;
+  margin-bottom: 15px;
+}
+
+.roadmap-item {
+  display: flex;
+  gap: 16px;
+  padding: 15px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  background: #f9fafb;
+  transition: 0.3s;
+}
+
+.roadmap-item span {
+  font-size: 22px;
+}
+
+.roadmap-item.active {
+  background: rgba(46, 204, 113, 0.15);
+  border-left: 5px solid #2ecc71;
+}
+
+.roadmap-item.completed {
+  opacity: 0.7;
+}
+
+.roadmap-item:hover {
+  transform: translateX(6px);
+}
+/* ===============================
+   ABOUT PAGE WIDTH FIX
+   =============================== */
+
+.about-page {
+  max-width: 1100px !important;
+  margin: 120px auto 80px;
+  padding: 40px;
+  background: transparent;
+}
+
+/* Allow grids to breathe */
+.about-page .about-grid {
+  margin-top: 30px;
+}
+
+/* Timeline spacing */
+.timeline {
+  gap: 12px;
+}

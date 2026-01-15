@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Facts | NutriMate</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="brand-header">
+  <div class="brand">🥗 NutriMate</div>
+</header>
+
+<div class="side-nav">
+  <a href="index.html" data-text="Home"><i class="fas fa-house"></i></a>
+  <a href="profile.html" data-text="Profile"><i class="fas fa-user"></i></a>
+  <a href="diet.html" data-text="Diet"><i class="fas fa-utensils"></i></a>
+  <a href="facts.html" class="active" data-text="Facts"><i class="fas fa-lightbulb"></i></a>
+  <a href="progress.html" data-text="Progress"><i class="fas fa-chart-line"></i></a>
+</div>
+
+<section class="facts-page">
+
+  <h1>💡 Health & Nutrition Facts</h1>
+  <p class="facts-subtitle">
+    Simple science-backed facts to keep you smarter and healthier
+  </p>
+
+  <!-- RANDOM FACT -->
+  <div class="fact-highlight" id="randomFact">
+    Loading a smart fact...
+  </div>
+
+  <!-- FILTERS -->
+  <div class="fact-filters">
+    <button class="active" onclick="filterFacts('all')">All</button>
+    <button onclick="filterFacts('nutrition')">Nutrition</button>
+    <button onclick="filterFacts('fitness')">Fitness</button>
+    <button onclick="filterFacts('lifestyle')">Lifestyle</button>
+  </div>
+
+  <!-- FACT GRID -->
+  <div class="fact-grid">
+
+    <div class="fact-card nutrition">
+      <i class="fas fa-apple-alt"></i>
+      <h3>Protein Keeps You Full</h3>
+      <p>Protein reduces hunger hormones and boosts satiety, helping in fat loss.</p>
+    </div>
+
+    <div class="fact-card fitness">
+      <i class="fas fa-dumbbell"></i>
+      <h3>Muscle Burns Calories</h3>
+      <p>Muscle tissue burns more calories at rest than fat tissue.</p>
+    </div>
+
+    <div class="fact-card lifestyle">
+      <i class="fas fa-bed"></i>
+      <h3>Sleep Affects Weight</h3>
+      <p>Poor sleep increases cravings and slows metabolism.</p>
+    </div>
+
+    <div class="fact-card nutrition">
+      <i class="fas fa-carrot"></i>
+      <h3>Fiber Improves Digestion</h3>
+      <p>Fiber feeds gut bacteria and improves digestion and immunity.</p>
+    </div>
+
+    <div class="fact-card fitness">
+      <i class="fas fa-heartbeat"></i>
+      <h3>Walking Is Powerful</h3>
+      <p>30 minutes of walking daily lowers heart disease risk.</p>
+    </div>
+
+    <div class="fact-card lifestyle">
+      <i class="fas fa-tint"></i>
+      <h3>Water Boosts Energy</h3>
+      <p>Even mild dehydration causes fatigue and brain fog.</p>
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= FACTS SECTION ================= -->
+<section class="facts-section">
+
+  
+
+  <!-- FACT CARDS (your existing content stays here) -->
+  <div class="fact-grid">
+    <!-- your fact cards -->
+  </div>
+
+  <!-- ================= QUIZ MODE ================= -->
+  <div class="fact-quiz-wrapper">
+
+    <h2>🧠 Test Your Knowledge</h2>
+    <p class="fact-quiz-subtitle">
+      Play a quick quiz to reinforce healthy habits
+    </p>
+
+    <div class="quiz-card">
+
+      <div class="quiz-progress">
+        Question <span id="currentQ">1</span> /
+        <span id="totalQ">5</span>
+      </div>
+
+      <h2 id="question"></h2>
+
+      <div class="quiz-options" id="options"></div>
+
+      <p class="quiz-feedback" id="feedback"></p>
+
+      <button class="quiz-btn" id="nextBtn" disabled onclick="nextQuestion()">
+        Next →
+      </button>
+
+    </div>
+
+    <div class="quiz-result" id="quizResult">
+      <h2>🎉 Quiz Completed</h2>
+      <p>You scored <strong><span id="scoreText"></span>/5</strong></p>
+      <button class="quiz-btn" onclick="startQuiz()">Play Again</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+<script src="js/app.js"></script>
+</body>
+</html>
